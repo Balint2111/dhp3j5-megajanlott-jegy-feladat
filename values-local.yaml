@@ -1,0 +1,11 @@
+python:
+  image:
+    repository: dhp3j5-python
+    tag: "1.0-local"
+  imagePullSecret: ""
+
+loadGenerator:
+  config:
+    requestInterval: 15
+    computeDuration: 1
+    concurrentRequests: 1

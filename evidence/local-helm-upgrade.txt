@@ -1,0 +1,47 @@
+Warning: resource 'namespaces' is not namespace scoped
+
+Release "webapp" has been upgraded. Happy Helming!
+NAME: webapp
+LAST DEPLOYED: Thu Dec 17 01:03:37 2026
+NAMESPACE: dhp3j5
+STATUS: deployed
+REVISION: 2
+DESCRIPTION: Upgrade complete
+TEST SUITE: None
+NAME: webapp
+LAST DEPLOYED: Thu Dec 17 01:03:37 2026
+NAMESPACE: dhp3j5
+STATUS: deployed
+REVISION: 2
+DESCRIPTION: Upgrade complete
+RESOURCES:
+==> v1/Deployment
+NAME                    READY   UP-TO-DATE   AVAILABLE   AGE
+python-load-generator   1/1     1            1           67s
+nginx-frontend   1/1   1     1     67s
+python-backend   2/2   2     2     67s
+
+==> v1/Pod(related)
+NAME                                     READY   STATUS    RESTARTS   AGE
+python-load-generator-58dd5dd87d-b55dc   1/1     Running   0          12s
+nginx-frontend-8dd58cdbd-f5969   1/1   Running   0     67s
+python-backend-55b769fdf-sgxwd    1/1   Terminating   0     67s
+python-backend-696b778748-5v4xp   1/1   Running       0     6s
+python-backend-696b778748-6xr94   1/1   Running       0     12s
+
+==> v2/HorizontalPodAutoscaler
+NAME         REFERENCE                   TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+python-hpa   Deployment/python-backend   cpu: 30%/50%   2         5         2          67s
+
+==> v1/ConfigMap
+NAME                    DATA   AGE
+load-generator-config   4      67s
+nginx-config   2     30m
+
+==> v1/Service
+NAME             TYPE       CLUSTER-IP    EXTERNAL-IP   PORT(S)        AGE
+nginx-frontend   NodePort   10.43.10.14   <none>        80:30053/TCP   67s
+python-backend   ClusterIP   10.43.77.145   <none>   18080/TCP   67s
+
+
+TEST SUITE: None

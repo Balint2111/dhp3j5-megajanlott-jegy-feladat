@@ -1,0 +1,19 @@
+2026 dec. 17 Cs 00:49:59 CET
+NAME                              READY   STATUS    RESTARTS   AGE
+python-backend-54dddd4b44-p5gnm   1/1     Running   0          16m
+python-backend-54dddd4b44-tzz8x   1/1     Running   0          16m
+pod "python-backend-54dddd4b44-p5gnm" deleted from dhp3j5 namespace
+00:49:59 {"hostname":"python-backend-54dddd4b44-tzz8x","version":"1.0"}
+00:50:00 {"hostname":"python-backend-54dddd4b44-tzz8x","version":"1.0"}
+00:50:01 {"hostname":"python-backend-54dddd4b44-tzz8x","version":"1.0"}
+00:50:02 {"hostname":"python-backend-54dddd4b44-tzz8x","version":"1.0"}
+00:50:03 {"hostname":"python-backend-54dddd4b44-tzz8x","version":"1.0"}
+00:50:04 {"hostname":"python-backend-54dddd4b44-tzz8x","version":"1.0"}
+00:50:05 {"hostname":"python-backend-54dddd4b44-tzz8x","version":"1.0"}
+00:50:06 {"hostname":"python-backend-54dddd4b44-tzz8x","version":"1.0"}
+00:50:07 {"hostname":"python-backend-54dddd4b44-tzz8x","version":"1.0"}
+00:50:08 {"hostname":"python-backend-54dddd4b44-87j5j","version":"1.0"}
+deployment "python-backend" successfully rolled out
+NAME                              READY   STATUS    RESTARTS   AGE
+python-backend-54dddd4b44-87j5j   1/1     Running   0          11s
+python-backend-54dddd4b44-tzz8x   1/1     Running   0          16m

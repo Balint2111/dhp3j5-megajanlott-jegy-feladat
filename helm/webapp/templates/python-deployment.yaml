@@ -1,0 +1,47 @@
+{{- $replicas := .Values.python.replicas }}
+{{- if .Release.IsUpgrade }}
+  {{- with (lookup "apps/v1" "Deployment" .Release.Namespace "python-backend") }}
+    {{- $replicas = .spec.replicas }}
+  {{- end }}
+{{- end }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: python-backend
+spec:
+  replicas: {{ $replicas }}
+  selector:
+    matchLabels:
+      app: python-backend
+  template:
+    metadata:
+      labels:
+        app: python-backend
+    spec:
+      {{- with .Values.python.imagePullSecret }}
+      imagePullSecrets:
+        - name: {{ . | quote }}
+      {{- end }}
+      containers:
+        - name: python
+          image: {{ printf "%s:%s" .Values.python.image.repository .Values.python.image.tag | quote }}
+          env:
+            - name: APP_MODE
+              value: server
+          ports:
+            - name: http
+              containerPort: 5000
+          resources:
+            {{- toYaml .Values.python.resources | nindent 12 }}
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 5
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 2

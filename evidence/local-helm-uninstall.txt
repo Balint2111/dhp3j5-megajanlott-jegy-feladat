@@ -1,0 +1,17 @@
+Thu Dec 17 01:09:01 CET 2026
+release "webapp" uninstalled
+
+Helm release-ek az eltávolítás után
+NAME	NAMESPACE	REVISION	UPDATED	STATUS	CHART	APP VERSION
+
+Namespace és erőforrások az eltávolítás után
+NAME     STATUS   AGE
+dhp3j5   Active   38m
+NAME                                         READY   STATUS        RESTARTS   AGE
+pod/nginx-frontend-8dd58cdbd-f5969           0/1     Completed     0          6m20s
+pod/python-backend-696b778748-5v4xp          1/1     Terminating   0          5m19s
+pod/python-backend-696b778748-6xr94          1/1     Terminating   0          5m25s
+pod/python-load-generator-58dd5dd87d-b55dc   0/1     Completed     0          5m25s
+
+NAME                         DATA   AGE
+configmap/kube-root-ca.crt   1      38m

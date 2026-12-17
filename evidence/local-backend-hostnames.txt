@@ -1,0 +1,2 @@
+{"hostname":"python-backend-54dddd4b44-p5gnm","version":"1.0"}
+{"hostname":"python-backend-54dddd4b44-tzz8x","version":"1.0"}

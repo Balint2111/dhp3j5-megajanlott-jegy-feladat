@@ -1,0 +1,8 @@
+NAME         REFERENCE                   TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+python-hpa   Deployment/python-backend   cpu: 74%/50%   2         5         4          3m43s
+python-hpa   Deployment/python-backend   cpu: 1%/50%    2         5         4          3m45s
+python-hpa   Deployment/python-backend   cpu: 32%/50%   2         5         4          4m
+python-hpa   Deployment/python-backend   cpu: 244%/50%   2         5         4          4m15s
+python-hpa   Deployment/python-backend   cpu: 437%/50%   2         5         5          4m30s
+python-hpa   Deployment/python-backend   cpu: 396%/50%   2         5         5          4m45s
+python-hpa   Deployment/python-backend   cpu: 338%/50%   2         5         5          5m

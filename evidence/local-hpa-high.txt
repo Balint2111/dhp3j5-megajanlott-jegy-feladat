@@ -1,0 +1,18 @@
+2026 dec. 17 Cs 00:41:10 CET
+NAME         REFERENCE                   TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+python-hpa   Deployment/python-backend   cpu: 338%/50%   2         5         5          5m5s
+NAME             READY   UP-TO-DATE   AVAILABLE   AGE
+python-backend   5/5     5            5           7m56s
+NAME                                     CPU(cores)   MEMORY(bytes)
+nginx-frontend-8475b87c74-p79tw          0m           7Mi
+python-backend-54dddd4b44-mwncq          459m         62Mi
+python-backend-54dddd4b44-p5gnm          367m         62Mi
+python-backend-54dddd4b44-q5phw          470m         62Mi
+python-backend-54dddd4b44-tzz8x          459m         62Mi
+python-backend-54dddd4b44-zch96          359m         62Mi
+python-load-generator-7cbf7d75f9-4w9dn   2m           25Mi
+2026-12-16 23:41:09,414 INFO HTTP 200 {"calculation":"prime numbers","execution_time":10.026,"hostname":"python-backend-54dddd4b44-tzz8x","result":30376}
+2026-12-16 23:41:09,415 INFO HTTP 200 {"calculation":"prime numbers","execution_time":10.021,"hostname":"python-backend-54dddd4b44-p5gnm","result":66095}
+2026-12-16 23:41:09,437 INFO HTTP 200 {"calculation":"prime numbers","execution_time":10.045,"hostname":"python-backend-54dddd4b44-p5gnm","result":65950}
+2026-12-16 23:41:09,495 INFO HTTP 200 {"calculation":"prime numbers","execution_time":10.001,"hostname":"python-backend-54dddd4b44-tzz8x","result":38984}
+2026-12-16 23:41:09,551 INFO HTTP 200 {"calculation":"prime numbers","execution_time":10.001,"hostname":"python-backend-54dddd4b44-tzz8x","result":29167}

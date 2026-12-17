@@ -1,0 +1,46 @@
+python:
+  image:
+    repository: ghcr.io/balint2111/dhp3j5-python
+    tag: "1.0"
+  imagePullSecret: ghcr-pull
+  replicas: 2
+  service:
+    port: 18080
+  resources:
+    requests:
+      cpu: "100m"
+      memory: "128Mi"
+    limits:
+      cpu: "500m"
+      memory: "256Mi"
+  hpa:
+    minReplicas: 2
+    maxReplicas: 5
+    targetCPUUtilizationPercentage: 50
+
+nginx:
+  image: nginx:stable-alpine
+  replicas: 1
+  service:
+    nodePort: 30053
+  resources:
+    requests:
+      cpu: "50m"
+      memory: "64Mi"
+    limits:
+      cpu: "250m"
+      memory: "128Mi"
+
+loadGenerator:
+  replicas: 1
+  resources:
+    requests:
+      cpu: "50m"
+      memory: "64Mi"
+    limits:
+      cpu: "200m"
+      memory: "128Mi"
+  config:
+    requestInterval: 1
+    computeDuration: 5
+    concurrentRequests: 3

@@ -1,0 +1,20 @@
+2026 dec. 17 Cs 00:50:30 CET
+NAME                              READY   STATUS    RESTARTS   AGE
+nginx-frontend-8475b87c74-p79tw   1/1     Running   0          17m
+Kezdő állapot: HTTP 200
+pod "nginx-frontend-8475b87c74-p79tw" deleted from dhp3j5 namespace
+00:50:30 curl: (52) Empty reply from server
+HTTP 000
+00:50:31 HTTP 200
+00:50:32 HTTP 200
+00:50:33 HTTP 200
+00:50:34 HTTP 200
+00:50:35 HTTP 200
+00:50:36 HTTP 200
+00:50:37 HTTP 200
+00:50:38 HTTP 200
+00:50:39 HTTP 200
+deployment "nginx-frontend" successfully rolled out
+NAME                              READY   STATUS    RESTARTS   AGE
+nginx-frontend-8475b87c74-h6489   1/1     Running   0          10s
+Helyreállás után: HTTP 200

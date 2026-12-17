@@ -1,0 +1,139 @@
+Thu Dec 17 01:15:44 CET 2026
+==> Linting ./helm/webapp
+[INFO] Chart.yaml: icon is recommended
+
+1 chart(s) linted, 0 chart(s) failed
+
+Values before the change
+    requestInterval: 20
+    requestInterval: 12
+Warning: resource 'namespaces' is not namespace scoped
+
+Release "webapp" has been upgraded. Happy Helming!
+NAME: webapp
+LAST DEPLOYED: Thu Dec 17 01:15:44 2026
+NAMESPACE: dhp3j5
+STATUS: deployed
+REVISION: 2
+DESCRIPTION: Upgrade complete
+TEST SUITE: None
+NAME: webapp
+LAST DEPLOYED: Thu Dec 17 01:15:44 2026
+NAMESPACE: dhp3j5
+STATUS: deployed
+REVISION: 2
+DESCRIPTION: Upgrade complete
+RESOURCES:
+==> v1/Deployment
+NAME                    READY   UP-TO-DATE   AVAILABLE   AGE
+python-load-generator   1/1     1            1           6m43s
+nginx-frontend   1/1   1     1     6m43s
+python-backend   2/2   2     2     6m43s
+
+==> v1/Pod(related)
+NAME                                     READY   STATUS              RESTARTS   AGE
+python-load-generator-546674f6f9-xlh5n   0/1     ContainerCreating   0          1s
+python-load-generator-58dd5dd87d-2vw5p   1/1     Running             0          6m43s
+nginx-frontend-8dd58cdbd-4vfqc   1/1   Running   0     6m43s
+python-backend-696b778748-8w4jp   1/1   Running   0     6m43s
+python-backend-696b778748-l2k77   1/1   Running   0     6m43s
+
+==> v2/HorizontalPodAutoscaler
+NAME         REFERENCE                   TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+python-hpa   Deployment/python-backend   cpu: 15%/50%   2         5         2          6m43s
+
+==> v1/ConfigMap
+NAME                    DATA   AGE
+load-generator-config   4      6m43s
+nginx-config   2     6m43s
+
+==> v1/Service
+NAME             TYPE       CLUSTER-IP   EXTERNAL-IP   PORT(S)        AGE
+nginx-frontend   NodePort   10.43.6.97   <none>        80:30053/TCP   6m43s
+python-backend   ClusterIP   10.43.234.102   <none>   18080/TCP   6m43s
+
+
+TEST SUITE: None
+Waiting for deployment "python-load-generator" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "python-load-generator" rollout to finish: 1 old replicas are pending termination...
+deployment "python-load-generator" successfully rolled out
+
+Load generator with the new configuration
+Found 2 pods, using pod/python-load-generator-58dd5dd87d-2vw5p
+2026-12-17 00:15:49,649 INFO Backend=http://python-backend:18080 interval=12.0s duration=1s concurrency=1
+2026-12-17 00:15:50,671 INFO HTTP 200 {"calculation":"prime numbers","execution_time":1.012,"hostname":"python-backend-696b778748-l2k77","result":19213}
+
+Release and resources
+NAME  	NAMESPACE	REVISION	UPDATED                             	STATUS  	CHART         	APP VERSION
+webapp	dhp3j5   	2       	2026-12-17 01:15:44.802614 +0100 CET	deployed	DHP3J5HW-0.1.0	1.0
+COMPUTED VALUES:
+loadGenerator:
+  config:
+    computeDuration: 1
+    concurrentRequests: 1
+    requestInterval: 12
+  replicas: 1
+  resources:
+    limits:
+      cpu: 200m
+      memory: 128Mi
+    requests:
+      cpu: 50m
+      memory: 64Mi
+nginx:
+  image: nginx:stable-alpine
+  replicas: 1
+  resources:
+    limits:
+      cpu: 250m
+      memory: 128Mi
+    requests:
+      cpu: 50m
+      memory: 64Mi
+  service:
+    nodePort: 30053
+python:
+  hpa:
+    maxReplicas: 5
+    minReplicas: 2
+    targetCPUUtilizationPercentage: 50
+  image:
+    repository: dhp3j5-python
+    tag: "2.0"
+  imagePullSecret: ""
+  replicas: 2
+  resources:
+    limits:
+      cpu: 500m
+      memory: 256Mi
+    requests:
+      cpu: 100m
+      memory: 128Mi
+  service:
+    port: 18080
+NAME                                         READY   STATUS    RESTARTS   AGE
+pod/nginx-frontend-8dd58cdbd-4vfqc           1/1     Running   0          6m49s
+pod/python-backend-696b778748-8w4jp          1/1     Running   0          6m49s
+pod/python-backend-696b778748-l2k77          1/1     Running   0          6m49s
+pod/python-load-generator-546674f6f9-xlh5n   1/1     Running   0          7s
+
+NAME                     TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+service/nginx-frontend   NodePort    10.43.6.97      <none>        80:30053/TCP   6m49s
+service/python-backend   ClusterIP   10.43.234.102   <none>        18080/TCP      6m49s
+
+NAME                                    READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/nginx-frontend          1/1     1            1           6m49s
+deployment.apps/python-backend          2/2     2            2           6m49s
+deployment.apps/python-load-generator   1/1     1            1           6m49s
+
+NAME                                               DESIRED   CURRENT   READY   AGE
+replicaset.apps/nginx-frontend-8dd58cdbd           1         1         1       6m49s
+replicaset.apps/python-backend-696b778748          2         2         2       6m49s
+replicaset.apps/python-load-generator-546674f6f9   1         1         1       7s
+replicaset.apps/python-load-generator-58dd5dd87d   0         0         0       6m49s
+
+NAME                                             REFERENCE                   TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/python-hpa   Deployment/python-backend   cpu: 15%/50%   2         5         2          6m49s
+NAME                        CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)
+k3d-dhp3j5-local-server-0   161m         2%       800Mi           10%
+{"hostname":"python-backend-696b778748-l2k77","version":"2.0"}

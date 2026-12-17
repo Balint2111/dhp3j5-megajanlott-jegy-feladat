@@ -1,0 +1,2 @@
+2026-12-17 00:03:39,320 INFO Backend=http://python-backend:18080 interval=20.0s duration=1s concurrency=1
+2026-12-17 00:03:40,348 INFO HTTP 200 {"calculation":"prime numbers","execution_time":1.023,"hostname":"python-backend-55b769fdf-jr9kd","result":23008}
